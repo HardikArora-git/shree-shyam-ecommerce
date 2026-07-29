@@ -1,0 +1,127 @@
+﻿.shop-shell { min-height: 100vh; background: #fff; color: #2b2020; }
+.shell-header { height: 86px; padding: 13px 3.2vw; display: grid; grid-template-columns: 270px 1fr 190px; align-items: center; gap: 28px; border-bottom: 1px solid #eee5e0; }
+.shell-logo { display: flex; align-items: center; gap: 10px; color: #74151d; }
+.shell-logo > span { width: 47px; height: 47px; display: grid; place-items: center; border: 2px solid #bd8a3e; border-radius: 50%; color: #bd8a3e; font: 700 17px "Playfair Display"; }
+.shell-logo strong { display: block; font: 700 25px "Playfair Display"; line-height: 1; }
+.shell-logo small { display: block; margin-top: 4px; letter-spacing: 6px; text-align: center; font-size: 8px; }
+.shell-search { height: 38px; display: flex; border: 1px solid #dcd3ce; border-radius: 4px; overflow: hidden; }
+.shell-search input { flex: 1; border: 0; outline: 0; padding: 0 13px; }
+.shell-search button { width: 43px; border: 0; color: white; background: #821d25; font-size: 20px; }
+.shell-actions { display: flex; justify-content: flex-end; gap: 18px; font-size: 18px; }
+.shell-actions span { font-size: 11px; }
+.shell-nav { padding: 0 3vw; min-height: 42px; display: flex; justify-content: center; gap: clamp(15px, 3.2vw, 52px); align-items: center; border-bottom: 1px solid #eee5e0; font-size: 11px; overflow-x: auto; }
+.shell-nav a { white-space: nowrap; padding: 14px 0 10px; }
+.shell-nav a.active { color: #821d25; border-bottom: 2px solid #821d25; }
+.store-footer { padding: 34px 5vw; display: grid; grid-template-columns: 1.4fr repeat(3, 1fr); gap: 45px; color: white; background: linear-gradient(100deg, #68131a, #98242c); font-size: 12px; }
+.store-footer h3, .store-footer h4 { margin: 0 0 12px; }
+.store-footer a { display: block; margin: 7px 0; color: #f8e7e8; }
+.store-footer p { color: #efd5d7; line-height: 1.7; margin: 0; }
+@media(max-width:800px){.shell-header{grid-template-columns:1fr auto;height:auto}.shell-search{grid-column:1/-1}.shell-nav{justify-content:flex-start}.store-footer{grid-template-columns:1fr 1fr}.shell-actions span{display:none}}
+@media(max-width:500px){.shell-header{padding:12px}.shell-logo strong{font-size:19px}.shell-actions{gap:8px}.store-footer{grid-template-columns:1fr}}
+
+/* Responsive e-commerce shell
+   Ye shared header/footer pages like products, cart, checkout pe use hota hai. */
+.shell-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: #fff;
+}
+
+.shell-search input {
+  min-width: 0;
+}
+
+.shell-search button{
+  display: grid;
+  place-items: center;
+}
+
+.shell-actions a {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.shell-nav {
+  scrollbar-width: thin;
+}
+
+@media (max-width: 1100px) {
+  .shell-header {
+    grid-template-columns: 230px 1fr 135px;
+    gap: 18px;
+  }
+
+  .shell-logo strong {
+    font-size: 22px;
+  }
+
+  .shell-actions {
+    gap: 12px;
+  }
+}
+
+@media (max-width: 760px) {
+  .shell-header {
+    grid-template-columns: 1fr auto;
+    padding: 12px 14px;
+    gap: 12px;
+  }
+
+  .shell-logo > span {
+    width: 40px;
+    height: 40px;
+    font-size: 14px;
+  }
+
+  .shell-logo strong {
+    font-size: 18px;
+  }
+
+  .shell-logo small {
+    letter-spacing: 4px;
+  }
+
+  .shell-search {
+    grid-column: 1 / -1;
+    height: 42px;
+    order: 3;
+  }
+
+  .shell-actions {
+    font-size: 20px;
+  }
+
+  .shell-actions span {
+    display: none;
+  }
+
+  .shell-nav {
+    justify-content: flex-start;
+    gap: 22px;
+    padding: 0 14px;
+    background: #fffaf6;
+  }
+}
+
+@media (max-width: 520px) {
+  .shell-header {
+    padding: 10px;
+  }
+
+  .shell-logo div {
+    max-width: 128px;
+  }
+
+  .shell-actions {
+    gap: 10px;
+  }
+
+  .store-footer {
+    grid-template-columns: 1fr;
+    gap: 22px;
+    padding: 28px 18px;
+  }
+}
+
