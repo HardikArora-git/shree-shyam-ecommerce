@@ -1,5 +1,5 @@
 import json
-
+from django.middleware.csrf import get_token
 from django.conf import settings
 from django.contrib.auth import authenticate, login, logout, get_user_model
 from django.contrib.auth.tokens import default_token_generator
@@ -106,8 +106,11 @@ def reset_password_view(request):
     return JsonResponse({"message": "Password reset successful"})
     
 @ensure_csrf_cookie
-def get_csrf_token(request):    
-    return JsonResponse({'message': 'CSRF cookies created'})
+def get_csrf_token(request):
+    return JsonResponse({
+        "message": "CSRF cookies created",
+        "csrfToken": get_token(request),
+    })
 
 @require_POST
 def logout_view(request):

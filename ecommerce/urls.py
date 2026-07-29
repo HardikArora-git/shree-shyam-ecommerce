@@ -46,7 +46,6 @@ def create_live_admin(request):
     })
 #
 urlpatterns = [
-    path("create-live-admin/", create_live_admin),
     path('', include('home.urls')),
     path('login/', include('login.urls')),  # Include the URLs from the home app
     path('admin/', admin.site.urls),
