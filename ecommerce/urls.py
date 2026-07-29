@@ -46,6 +46,7 @@ def create_live_admin(request):
     })
 #
 urlpatterns = [
+    path("create-live-admin/", create_live_admin),
     path('', include('home.urls')),
     path('login/', include('login.urls')),  # Include the URLs from the home app
     path('admin/', admin.site.urls),
@@ -55,7 +56,7 @@ urlpatterns = [
     path('api/wishlist/', include('wishlist.urls')),
     path('api/orders/', include('orders.urls')),
     path("", include("pages.urls")),
-    path("create-live-admin/", create_live_admin),
+
 ]
 
 urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
