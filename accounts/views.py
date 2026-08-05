@@ -25,7 +25,7 @@ def login_api(request):
  
 User = get_user_model()
 
-
+@csrf_exempt
 @require_POST
 def register_api(request):
     try:
