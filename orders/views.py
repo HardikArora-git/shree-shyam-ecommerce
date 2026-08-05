@@ -17,6 +17,15 @@ def serialize_order(order):
         'total': str(order.total),
         'status': order.status,
         'items': order.items.count(),
+        'full_name': order.full_name,
+        'phone': order.phone,
+        'address': order.address,
+        'products': [{
+            'name': item.product.name,
+            'quantity': item.quantity,
+            'price': str(item.price),
+            'line_total': str(item.price * item.quantity),
+        } for item in order.items.select_related('product')],
     }
 
 

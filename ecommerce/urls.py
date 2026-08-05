@@ -21,29 +21,6 @@ from django.conf.urls.static import static
 from django.http import JsonResponse
 from django.contrib.auth import get_user_model
 
-def create_live_admin(request):
-    User = get_user_model()
-
-    username = "hardik"
-    email = "admin@example.com"
-    password = "1234"
-
-    user, created = User.objects.get_or_create(
-        username=username,
-        defaults={"email": email, "is_staff": True, "is_superuser": True},
-    )
-
-    user.is_staff = True
-    user.is_superuser = True
-    user.email = email
-    user.set_password(password)
-    user.save()
-
-    return JsonResponse({
-        "message": "Admin user ready",
-        "username": username,
-        "password": password,
-    })
 #
 urlpatterns = [
     path('', include('home.urls')),

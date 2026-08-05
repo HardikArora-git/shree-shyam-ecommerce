@@ -1,5 +1,5 @@
 ﻿import { useEffect, useState } from "react";
-import { Link, useNavigate, useParams, useSearchParams } from "react-router";
+import { Link, useLocation, useNavigate, useParams, useSearchParams } from "react-router";
 import { api, API_BASE } from "../../api";
 import { Heart, BadgeCheck, IndianRupee, RotateCcw, Check, Square } from "lucide-react";
 import { Logo, ShopShell, StoreFooter } from "../../components/ShopShell";
@@ -425,7 +425,20 @@ export function Checkout(){
   </form></ShopShell>;
 }
 
-export function OrderSuccess(){return <ShopShell><main className="success-page"><div><Check></Check></div><h1>Order Placed Successfully!</h1><p>Thank you for shopping with us. Your order ID is <b>#ORD1234</b>.</p><Link to="/orders">View My Orders</Link><Link className="light-link" to="/products">Continue Shopping</Link></main></ShopShell>}
+export function OrderSuccess(){
+  const location = useLocation();
+  const order = location.state?.order;
+  const whatsappNumber = "919461483396";
+  const productLines = order?.products?.map((item) =>
+    `- ${item.name} x ${item.quantity} = Rs.${item.line_total}`
+  ).join("\n") || "";
+  const whatsappText = order ? encodeURIComponent(
+    `New Order\nOrder ID: ${order.order_id}\nName: ${order.full_name}\nPhone: ${order.phone}\nAddress: ${order.address}\n\nProducts:\n${productLines}\n\nTotal: Rs.${order.total}`
+  ) : "";
+  const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${whatsappText}`;
+
+  return <ShopShell><main className="success-page"><div><Check></Check></div><h1>Order Placed Successfully!</h1><p>Thank you for shopping with us. Your order ID is <b>{order?.order_id || "#ORD1234"}</b>.</p>{order && <a href={whatsappUrl} target="_blank" rel="noreferrer">Send Order on WhatsApp</a>}<Link to="/orders">View My Orders</Link><Link className="light-link" to="/products">Continue Shopping</Link></main></ShopShell>
+}
 
 export function Wishlist(){
   const [items, setItems] = useState([]);
